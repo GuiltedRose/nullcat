@@ -14,4 +14,4 @@ Investigate bounded admission and scheduling policies against spam, resource exh
 
 ## Open decisions
 
-Fee calculation, fee-bearing operations, standard transaction definition, scheduling, spam resistance and whether to use a market-price adjustment. Ordinary [Git and collaboration operations](REPOSITORIES.md) require no cryptocurrency payment. How registration-related writes are submitted and funded remains open.
+Fee calculation, fee-bearing operations, standard transaction definition, scheduling, spam resistance and whether to use a market-price adjustment. Ordinary [Git and collaboration operations](REPOSITORIES.md) require no cryptocurrency payment. How registration-related writes are submitted and funded remains open. An [application asset launch](ASSETS.md) requires its tier payment plus a separate transaction fee. The disposition of the launch payment and [program execution metering](SMART_CONTRACTS.md) remain open.

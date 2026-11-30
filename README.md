@@ -1,6 +1,6 @@
 # NullCat
 
-NullCat (NC) is a planned independent blockchain and native currency designed from scratch in Rust. Its purpose is to support a decentralized economy in which open-source developers can earn compensation. This repository, `net-cat`, is in the specification phase and covers blockchain infrastructure.
+NullCat is a planned independent blockchain written in Rust. Its native token is NullCat (NC). The `nullcat` repository covers blockchain infrastructure and is in the specification phase. The project aims to support a decentralized economy where open-source developers can earn compensation.
 
 [LegacyBound.dev](https://legacybound.dev) is the planned Git forge for verifiable repository ownership, authorization and rewards. NullCat Wallet is the planned non-custodial, multi-chain wallet. Each is a separate project. LegacyBound will become the canonical source host, with GitHub retained as an independent public mirror and complete Git history preserved. Ordinary collaboration requires no cryptocurrency payment. Eligible participants can earn account-bound WetCat (WC), while voluntary NC staking is independent. Forge Bounties (`make-money`) is unrelated.
 
@@ -12,13 +12,15 @@ NullCat (NC) is a planned independent blockchain and native currency designed fr
 
 The approved architecture uses a 50 million NC genesis mint, deterministic issuance and burns, and no fixed global NC or WC supply cap. Rotating, stake-weighted validator committees provide Tendermint-style BFT finality, with passive staking and verifiable storage as independent roles. Native pruning and authenticated finalized snapshots support low-resource nodes.
 
+Native application assets launch in tiers of 100,000 whole units per 0.00015 NC, up to 1 billion at genesis. The transaction fee is separate. Dynamic supply is the default, with a fixed-supply option at creation. Smart contracts are a proposed execution layer for swaps, escrow and payments.
+
 ## Specifications
 
 | Domain | Specifications |
 | --- | --- |
 | Economics | [Monetary protocol](docs/specs/MONETARY_PROTOCOL.md), [Rewards](docs/specs/REWARDS.md), [WetCat](docs/specs/WETCAT.md), [Fees](docs/specs/FEES.md), [Simulation](docs/specs/SIMULATION.md) |
 | Chain | [Consensus](docs/specs/CONSENSUS.md), [Networking](docs/specs/NETWORKING.md), [Ledger](docs/specs/LEDGER.md), [Storage](docs/specs/STORAGE.md), [Genesis](docs/specs/GENESIS.md) |
-| Applications | [Repositories](docs/specs/REPOSITORIES.md), [Identity](docs/specs/IDENTITY.md), [Wallet](docs/specs/WALLET.md) |
+| Applications | [Native assets](docs/specs/ASSETS.md), [Smart contracts](docs/specs/SMART_CONTRACTS.md), [Repositories](docs/specs/REPOSITORIES.md), [Identity](docs/specs/IDENTITY.md), [Wallet](docs/specs/WALLET.md) |
 | Cross-cutting | [Security](docs/specs/SECURITY.md), [Cryptography](docs/specs/CRYPTOGRAPHY.md), [Governance](docs/specs/GOVERNANCE.md), [Market integration](docs/specs/MARKET_INTEGRATION.md) |
 
 Whitepaper v0.5.1 is the architectural reference. Mathematical models and tunable coefficients are provisional for simulation. Engineering selections are benchmark candidates. The [simulation matrix](docs/specs/SIMULATION.md#primary-adoption-matrix) defines nine baselines at seven checkpoints. Open questions record implementation choices awaiting approval.

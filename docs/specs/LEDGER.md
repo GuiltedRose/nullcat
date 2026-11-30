@@ -79,7 +79,7 @@ Do not claim these preliminary layouts are sufficient production wire formats.
 
 ## Specialized transaction types
 
-NullCat does not require a general-purpose smart contract VM in its baseline design.
+Native transaction families provide baseline operations, including application asset creation, independently of the proposed [smart-contract execution layer](SMART_CONTRACTS.md). Program invocation and its encoding remain open.
 
 Define specialized transaction families for:
 
