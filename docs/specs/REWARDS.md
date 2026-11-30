@@ -82,15 +82,17 @@ Distribute contribution rewards:
 R_i = 0.30 × E_day × Q_i / Q_total
 ```
 
-Convert the resulting NC-equivalent award into WC subject to the account cap:
+Convert the resulting NC-equivalent award into account-bound claims at 12 decimal places, subject to the combined WC accumulation cap:
 
 ```text
-available_capacity = max(0, C_WC - W_held)
-
-WC_award = min(R_i / R, available_capacity)
+available_capacity = max(0, C_WC - W_held - F_pending)
+claim_earned = floor_to_claim_units(min(R_i / R, available_capacity))
+pending = F_pending + claim_earned
+WC_distributed = floor_to_public_atoms(pending)
+F_next = pending - WC_distributed
 ```
 
-Amounts blocked by the accumulation cap remain unissued.
+Charge the contribution budget for the value of newly issued representable claims at the current index. Cap-blocked amounts and conversion remainder remain unissued. The minimum distributed contribution award is one public atom (0.001 WC). Fractional claims persist across periods and wallet replacement, appreciate at the global WC index, and count toward both effective supply and the cap. Distribution settles already recognized value without additional issuance.
 
 Use synthetic contribution scores for initial economic simulation.
 

@@ -4,7 +4,7 @@
 
 ## Simulator implementation prerequisites
 
-- Specify fixed-point integer widths, intermediate capacity, rounding directions, daily and annual reconciliation, and credit quantization. A 12-place NC-per-WC index multiplied by WC with three decimal places can yield 15 fractional NC digits. Preserve those liabilities through repeated partial redemptions.
+- Specify fixed-point integer widths, intermediate capacity, rounding directions, daily and annual reconciliation, and credit quantization. The 12-place index and 12-place pending WC claims require 24 fractional NC digits. Preserve these liabilities through settlement and repeated partial redemptions. Production serialization, bounds and overflow policy remain open.
 - Define exact finalized transaction cutoffs, year rollover and day assignment, annual and daily division remainders, which utilization state carries forward, and whether the day’s utilization is staged at the previous cutoff. Measure pressure over matched finalized periods and define which authorized gross envelope is its denominator. Prevent same-period issuance from feeding its own budget.
 - Specify incomplete 30-day window startup, target averaging, observable account attribution, zero-supply behavior for the burn ratio, and event ordering for redemption, appreciation, award caps and unbonding.
 - Specify synthetic participation and scoring, fee assumptions, attainable staking and bonding, admission and rejection policies, MVB population and grace-period modeling, and participant behavior during congestion, downtime and governance votes. Desired populations and workload are inputs, and eligibility and finalization are outputs.
@@ -12,6 +12,8 @@
 - Set quantitative economic acceptance thresholds before claiming validation. Test both governance approval denominators with default participating power, record checkpoint outputs and analytical limitations, and compare results across all nine scenarios. No production allocations or market commitments are needed.
 
 ## Production implementation
+
+- Specify native asset precision, launch payment validation and disposition, registry resource bounds, dynamic issuance and recipient rules, and programmable execution interfaces. See [application assets](specs/ASSETS.md) and [smart contracts](specs/SMART_CONTRACTS.md).
 
 - Finalize fixed-point scales, integer widths and rounding, annual budget enforcement, redemption neutrality, zero-denominator behavior, and slashing and reward ordering. Specify treatment of locked principal changes, compounding, and eligibility while unbonding.
 - Specify locking, rounds, proposers, timeouts, epoch handover, verified participation and inactive status, penalty identity and evidence ordering, exact severe offenses, and deterministic withdrawal and evidence windows. Analyze safety and liveness under concentration, partitions, long-range attacks and repeated seats. Detail secure randomness generation, seed evolution, ECVRF ciphersuite and unbiased sampling.

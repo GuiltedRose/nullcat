@@ -16,15 +16,15 @@ Consensus-critical calculations use deterministic fixed-point integer arithmetic
 
 ## Effective monetary supply
 
-Let `S` be outstanding NC including locked and bonded balances, `W` outstanding WC, `R` NC per WC, and `C_credit` total unsettled redemption credits in NC.
+Let `S` be outstanding NC including locked and bonded balances, `W` outstanding public WC, `F` pending fractional WC in whole-WC units, `R` NC per WC, and `C_credit` total unsettled redemption credits in NC.
 
 ```text
-L_WC = W × R
+L_WC = (W + F) × R
 L_total = L_WC + C_credit
 T = S + L_total
 ```
 
-WC awards and index appreciation create new liabilities and consume the shared budget. Redemption transfers value out of `L_WC` into minted NC and any unsettled account credit. Credits leave liabilities when paid. Redemption minting is recorded as actual NC minted but is excluded from new effective issuance. Locks and transfers leave `T` unchanged. Permanent burns reduce it without restoring spent budget.
+New WC claims and index appreciation create liabilities and consume the shared budget. Account-bound claims use 12 decimal places, and WC liability accounting uses 24 fractional NC digits with checked wide intermediate arithmetic. Automatic whole-atom distribution changes the split between `W` and `F` while preserving their sum. Redemption transfers value out of `L_WC` into minted NC and any unsettled account credit. Credits leave liabilities when paid. Redemption minting is recorded as actual NC minted but is excluded from new effective issuance. Locks and transfers leave `T` unchanged. Permanent burns reduce it without restoring spent budget.
 
 ## Provisional simulation rules
 
@@ -216,9 +216,9 @@ Adopt this provisional ordering:
 2. Calculate remaining annual issuance capacity and the authorized daily budget.
 3. Apply current utilization and independent monetary stability limits.
 4. Divide the daily budget among the five reward categories.
-5. Apply WC appreciation to existing outstanding WC.
+5. Apply WC appreciation to existing distributed WC and pending fractional WC.
 6. Calculate the pre-award effective supply and updated WC accumulation cap.
-7. Calculate and distribute eligible NC and new WC rewards.
+7. Calculate and distribute eligible NC rewards. Issue approved fractional WC claims and settle any whole public WC atoms without charging the budget again.
 8. Reconcile minted NC, WC liabilities, redemption credits and permanent burns.
 9. Verify all monetary and arithmetic invariants.
 10. Update adaptive parameters for the next accounting period.

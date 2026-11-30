@@ -10,21 +10,21 @@ WC uses three decimal places, 1,000 atomic units per WC, `u64` balances and `u12
 
 ## Shared issuance and redemption
 
-Outstanding WC liability is `L_WC = W × R`. Total monetary liabilities also include unpaid redemption credits. The [effective supply identity](MONETARY_PROTOCOL.md#effective-monetary-supply) counts WC, credits and minted NC exactly once. Redemption is one-way and has no staking withdrawal delay.
+Outstanding WC liability is `L_WC = (W + F) × R`, with public WC `W` and pending fractional WC claims `F` both expressed in whole-WC units. Total monetary liabilities also include unpaid redemption credits. The [effective supply identity](MONETARY_PROTOCOL.md#effective-monetary-supply) counts WC, credits and minted NC exactly once. Redemption is one-way and has no staking withdrawal delay.
 
 ## WC appreciation eligibility
 
-Every outstanding WC unit participates in global appreciation, including balances above the current accumulation cap.
+All distributed WC and pending fractional WC participate in global appreciation, including balances above the current accumulation cap.
 
 ```text
 B_WC = 0.15 × E_day
 
-R_next = R_current + B_WC / W
+R_next = R_current + B_WC / (W + F)
 ```
 
-Where W is total outstanding WC at the defined pre-award settlement snapshot.
+Use distributed WC and pending claims at the pre-award settlement snapshot.
 
-If W is zero, leave the index unchanged and the corresponding allocation unissued.
+If W + F is zero, leave the index unchanged and the corresponding allocation unissued.
 
 Apply appreciation before new WC awards.
 
@@ -42,12 +42,14 @@ Retain:
 |---|---|
 | NC balances | u64, 5 decimal places |
 | WC balances | u64, 3 decimal places |
-| Aggregate accounting | u128 |
+| Pending WC claims | 12 decimal places, account-bound |
+| NC liability accounting | 24 decimal places |
+| Aggregate accounting | checked u128, with checked wider intermediates where needed |
 | Internal WC conversion index | Provisional 12 fractional decimal digits |
 
 The conversion index represents NC per WC.
 
-Specify its integer width and intermediate arithmetic requirements before simulator implementation.
+In the simulator, one public WC atom equals 10⁹ claim units. One claim unit times the 12-place scaled index is its value in 10⁻²⁴ NC units. A public atom uses the same conversion after multiplication by 10⁹. A new representable claim creates a liability immediately. The conversion remainder is unused issuance.
 
 Consensus-critical calculations must use deterministic integer arithmetic.
 
@@ -99,7 +101,7 @@ Genesis-derived values:
 
 The 2.5 million WC quantity is derived, not a permanent hardcoded cap.
 
-Recalculate the cap daily using effective supply after appreciation and before new contribution awards. Round awardable quantities down to WC atomic units.
+Recalculate the cap daily using effective supply after appreciation and before new contribution awards. Count both distributed WC and pending claims against the same cap. Round newly earned claims and available capacity down at fractional-claim precision. A reduction below existing holdings does not confiscate or accelerate settlement of existing claims.
 
 Enforce the cap against the base account identity.
 
@@ -125,4 +127,4 @@ WC has no consensus or governance voting power. Redemption is strictly one-way f
 
 ## Open decisions
 
-Define the exact finalized settlement cutoff and ordering for redemptions relative to appreciation, credit and index widths and intermediate arithmetic, and conservative quantization and reconciliation. The 12-place index multiplied by three-place WC quantities can produce NC values with 15 fractional digits before any minting conversion. Credits do not constitute outstanding WC and receive no WC index appreciation. See [daily settlement](MONETARY_PROTOCOL.md#deterministic-daily-settlement).
+Define the exact finalized settlement cutoff and ordering for redemptions relative to appreciation, credit and index widths and intermediate arithmetic, and conservative quantization and reconciliation. The 12-place index and 12-place claims require exact liability accounting at 24 fractional NC digits. Pending WC claims are distinct from NC redemption credits. Credits do not constitute outstanding WC and receive no WC index appreciation. See [daily settlement](MONETARY_PROTOCOL.md#deterministic-daily-settlement).

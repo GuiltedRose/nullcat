@@ -84,6 +84,7 @@ NullCat does not require a general-purpose smart contract VM in its baseline des
 Define specialized transaction families for:
 
 - NC transfers.
+- Native [application asset](ASSETS.md) creation and transfers.
 - Staking.
 - Unstaking.
 - Validator activation and deactivation.
