@@ -193,3 +193,11 @@ cargo build --locked --release
 The saved `year-v0.2.1` run completed 27 jobs. Across its three seeds, day-365 net growth was +0.784% to +0.789% in L1, +0.197% to +0.229% in L2, +0.027% to +0.074% in L3, −3.525% to −3.495% in M2 and −11.624% to −11.444% in H3. H3 finished with five eligible validators, 31.38–32.74 finalized transactions per second and roughly 1,697–1,705 NC-equivalent in checkpoint-day developer compensation. Those results precede the comparative policies.
 
 The implementation handoff did not execute builds, automated tests or the 135-job matrix. The one-year reference is historical. Actual fee overshoot, early reward suppression, sustained contraction, five-year trade-offs and sensitivity to newcomer funding require the new exports.
+
+## Distributed fee payers
+
+The recovered O08 millennium control completed all 54 runs. In 42 runs the single sponsor exhausted its spendable NC and finalized zero transactions at year 1,000 despite available committee capacity.
+
+The opt-in distributed-payer model sums the transactions each synthetic participant can afford from liquid NC. It rotates the starting cohort daily and charges only for finalized transactions. A partial charge splits the boundary cohort, preserving its balances, claims and pending withdrawals. Validator scores are apportioned by cohort size at a split. This is an experimental approximation, and repeated splits can increase runtime. The O08 control and its historical results remain available.
+
+On 2026-11-30, both targeted headless regressions passed. They cover per-member affordability, exclusion of bonded NC from fee funding, fee burns on finalized transactions, and daily monetary reconciliation in a 30-day H3 test fixture. The standalone one-year comparison and distributed-payer millennium matrix remain unrun. The local, Git-ignored simulator guide at `simulator/MILLENNIUM.md` gives the exact comparison and resume commands.
