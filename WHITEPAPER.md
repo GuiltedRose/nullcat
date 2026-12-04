@@ -44,13 +44,13 @@ Provisional compressed sparse Merkle trees commit separate monetary, WC, staking
 
 ### Native application assets
 
-Each 0.00015 NC launch installment authorizes up to 100,000 whole units of a new asset at genesis, with a maximum of 1 billion units per asset. Transaction fees are separate. Dynamic supply is the default, and creators may select fixed supply at launch. Subsequent issuance for dynamic assets requires a published policy. See [application assets](docs/specs/ASSETS.md).
+Each 0.00015 NC launch installment authorizes up to 100,000 whole units of a new asset at genesis, with a maximum of 1 billion units per asset. Transaction fees are separate. Dynamic supply is the default, and creators may select fixed supply at launch. Subsequent issuance for dynamic assets requires a published policy. An optional native paired launch creates two application assets together, each subject to its own launch allowance and supply policy. See [application assets](docs/specs/ASSETS.md).
 
 ### Smart contracts and programmable execution
 
 NullCat proposes a program model inspired by Solana. A transaction invokes a program with explicit inputs and identifies the state it requests to read or write. Programs could implement swaps, escrow, and application payments using standard native assets. Token creation uses the native launch operation and requires no custom program.
 
-Programs may move existing assets within their authorized scope. Native validation retains authority over NC issuance and fee burning, WC accounting, validator eligibility, and application asset issuance policy. The execution design must specify deterministic results, bounded resource use, fee charging, and atomic failure behavior. The VM, program format, state access rules, deployment, and upgrade authority remain open.
+Programs may move existing assets within their authorized scope. Native validation retains authority over NC issuance and fee burning, WC accounting, validator eligibility, and application asset issuance policy. The execution design must specify deterministic results, bounded resource use, fee charging, and atomic failure behavior. Transactions declare read and write access up front. Programs request asset transfers under explicit authority verified by the native ledger. The VM, program format, authority encoding, deployment, and upgrades remain open.
 
 An application may run its computation off-chain. A self-hosted Rust LLM or bot can operate without a wallet or token. A user who enables on-chain features can use a separate operational key. The proposed authorization model supports owner-controlled revocation and key replacement while preserving the application's identity and asset issuance policy. See [smart contracts](docs/specs/SMART_CONTRACTS.md).
 

@@ -13,7 +13,7 @@
 
 ## Production implementation
 
-- Specify native asset precision, launch payment validation and disposition, registry resource bounds, dynamic issuance and recipient rules, and programmable execution interfaces. See [application assets](specs/ASSETS.md) and [smart contracts](specs/SMART_CONTRACTS.md).
+- Specify native asset precision, launch payment validation and disposition, registry resource bounds, dynamic issuance and recipient rules, and paired launch encoding, fee treatment, and registry linkage. Specify the deterministic VM, account access enforcement, vault authority encoding, and programmable execution interfaces. See [application assets](specs/ASSETS.md) and [smart contracts](specs/SMART_CONTRACTS.md).
 
 - Finalize fixed-point scales, integer widths and rounding, annual budget enforcement, redemption neutrality, zero-denominator behavior, and slashing and reward ordering. Specify treatment of locked principal changes, compounding, and eligibility while unbonding.
 - Specify locking, rounds, proposers, timeouts, epoch handover, verified participation and inactive status, penalty identity and evidence ordering, exact severe offenses, and deterministic withdrawal and evidence windows. Analyze safety and liveness under concentration, partitions, long-range attacks and repeated seats. Detail secure randomness generation, seed evolution, ECVRF ciphersuite and unbiased sampling.
