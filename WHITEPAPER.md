@@ -2,6 +2,8 @@
 
 **Draft v0.5.1**
 
+[Project website](https://nullcat.org)
+
 ## Purpose and ecosystem architecture
 
 NullCat is an independent Rust blockchain with a freely transferable native currency, NC. LegacyBound.dev is a decentralized Git collaboration platform and the intended canonical source host, with GitHub retained as an independent public mirror. NullCat Wallet is a separate non-custodial multichain wallet. The three projects use separate repositories. Forge Bounties is unrelated.
@@ -15,6 +17,8 @@ NC has five decimal places and 100,000 atomic units per coin. WetCat (WC) has th
 Outstanding NC `S` includes locked and bonded balances. With outstanding WC `W` and NC redemption value per WC `R`, WC liabilities are `L_WC = (W + F) × R`, where `F` is account-bound pending fractional WC in whole-WC units. Exact liability accounting uses 24 fractional NC digits. Effective supply is `T = S + L_WC + C_credit`, where `C_credit` is unsettled redemption credit in NC. Gross issuance includes new NC rewards and new WC liabilities. Redemption destroys WC, mints whole NC atomic units and retains unmintable fractions as account-bound credit, preserving effective supply. Credits survive wallet replacement. The period invariant is `T_next = T_current + E - B`, where new effective issuance `E` is bounded by its budget and `B` is permanent monetary destruction. Native transaction fees are permanently burned. Sub-cent fees are a design target without congestion pricing or priority bidding.
 
 The simulation fixes the gross issuance ceiling at start-of-year effective supply for 365 deterministic 24-hour periods. The baseline rate starts at 5% and approaches 1%. Daily budgets apply utilization and stability limits. Unused allocations expire and burns do not refill the annual budget. Initial utilization is 50%, initial network burn is 0.01%, smoothing is 5% daily, and measurements use a trailing 30-day window. The utilization target weights validator participation, qualified developer activity and stability at 40%, 40% and 20%. An independent pressure constraint caps the smoothed result. These rules do not guarantee stability or recurring growth cycles. See [monetary equations and settlement](docs/specs/MONETARY_PROTOCOL.md) and [native fees](docs/specs/FEES.md).
+
+The O08 distributed fee-payer matrix completed 54 runs through year 1,000. All 486 sampled milestones satisfied the reported issuance, liability and burn checks. In the high-load scenarios, the year-1,000 annual issuance ceiling was approximately 1.003% of effective supply. These results validate the modeled long-run minting behavior for the frozen scenarios. See [O08 evidence](docs/specs/SIMULATION.md#completed-o08-millennium-validation).
 
 ## Reward mechanisms
 

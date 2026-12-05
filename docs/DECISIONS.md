@@ -67,3 +67,10 @@ The superseding entries above apply only to the identified provisions. Approved 
 | D-049 | Record Solana-inspired programmable execution as a proposed direction for application development. | Extends D-035 and D-048. Native asset creation remains available to all creators, and runtime and authorization decisions are pending. See [smart contracts](specs/SMART_CONTRACTS.md). |
 | D-050 | Adopt declared read and write access and explicit transfer authority for programmable execution. | Advances D-049. Programs request native transfers and the ledger validates authority. VM and authority encoding remain open. |
 | D-051 | Offer optional native creation of two distinct application assets in one operation. | Extends D-048. Each asset follows its own launch allowance and supply policy. Pair registration and transaction details remain open. |
+
+## Phase 1 engineering decisions
+
+| ID | Development decision | Scope |
+| --- | --- | --- |
+| D-052 | Use checked integer representations and exact U256 intermediates for wide products and reconciliation. Preserve the simulator's separate floor operations in the annual ceiling and preserve fractional redemption credits. | Implements the accounting foundations of D-024, D-040 and D-043. Consensus time, production settlement rules and wire formats remain open. |
+| D-053 | Separate money, codec, crypto and state crates. Use strict Ed25519 verification and a versioned BLAKE3 commitment over sorted development genesis records. | Advances D-034 and D-035 for development. Production Merkle proofs, signing domains and namespace layouts remain open. |

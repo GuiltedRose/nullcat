@@ -2,7 +2,7 @@
 
 [Whitepaper v0.5.1](../WHITEPAPER.md) and [D-040 through D-046](DECISIONS.md#v051-decisions) establish the provisional simulation baseline.
 
-## Simulator implementation prerequisites
+## Historical simulator prerequisites and production carryovers
 
 - Specify fixed-point integer widths, intermediate capacity, rounding directions, daily and annual reconciliation, and credit quantization. The 12-place index and 12-place pending WC claims require 24 fractional NC digits. Preserve these liabilities through settlement and repeated partial redemptions. Production serialization, bounds and overflow policy remain open.
 - Define exact finalized transaction cutoffs, year rollover and day assignment, annual and daily division remainders, which utilization state carries forward, and whether the day’s utilization is staged at the previous cutoff. Measure pressure over matched finalized periods and define which authorized gross envelope is its denominator. Prevent same-period issuance from feeding its own budget.
@@ -38,4 +38,4 @@
 
 ## Implemented research conventions
 
-The [research simulator guide](SIMULATOR.md) records the experimental choices used to run v0.5.1, including atomic units and wide arithmetic, daily and annual cutoffs, startup observation windows, seeded sampling, synthetic workload, and cohort modeling. These choices support reproducible research without resolving production consensus-time, proofs, identity and governance requirements. Empirical comparison of cohort and explicit-account outcomes, throughput measurement, long-horizon resource profiling and economic acceptance remain open.
+The [O08 millennium matrix](specs/SIMULATION.md#completed-o08-millennium-validation) completed the long-horizon issuance evaluation. Production settlement and the other acceptance criteria below remain separate. The [research simulator guide](SIMULATOR.md) records the experimental choices used to run v0.5.1, including atomic units and wide arithmetic, daily and annual cutoffs, startup observation windows, seeded sampling, synthetic workload, and cohort modeling. These choices support reproducible research without resolving production consensus-time, proofs, identity and governance requirements. Empirical comparison of cohort and explicit-account outcomes, throughput measurement, long-horizon resource profiling and economic acceptance remain open.

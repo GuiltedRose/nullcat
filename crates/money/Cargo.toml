@@ -1,0 +1,9 @@
+[package]
+name = "nullcat-money"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+ethnum.workspace = true

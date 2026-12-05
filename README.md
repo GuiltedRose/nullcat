@@ -1,10 +1,13 @@
 # NullCat
 
-NullCat is a planned independent blockchain written in Rust. Its native token is NullCat (NC). The `nullcat` repository covers blockchain infrastructure and is in the specification phase. The project aims to support a decentralized economy where open-source developers can earn compensation.
+[Project website](https://nullcat.org)
+
+NullCat is a planned independent blockchain written in Rust. Its native token is NullCat (NC). The `nullcat` repository covers blockchain infrastructure and is in initial development. The project aims to support a decentralized economy where open-source developers can earn compensation.
 
 [LegacyBound.dev](https://legacybound.dev) is the planned Git forge for verifiable repository ownership, authorization and rewards. NullCat Wallet is the planned non-custodial, multi-chain wallet. Each is a separate project. LegacyBound will become the canonical source host, with GitHub retained as an independent public mirror and complete Git history preserved. Ordinary collaboration requires no cryptocurrency payment. Eligible participants can earn account-bound WetCat (WC), while voluntary NC staking is independent. Forge Bounties (`make-money`) is unrelated.
 
 - [Whitepaper, draft v0.5.1](WHITEPAPER.md)
+- [Development plan and verification](DEVELOPMENT.md)
 - [Architectural decision log](docs/DECISIONS.md)
 - [Open questions and dependencies](docs/OPEN_QUESTIONS.md)
 - [Contributor rules](AGENTS.md)

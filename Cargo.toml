@@ -1,0 +1,21 @@
+[workspace]
+members = ["crates/*"]
+exclude = ["simulator"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "BSD-3-Clause"
+
+[workspace.dependencies]
+ethnum = "=1.5.3"
+blake3 = { version = "1.8", features = ["pure"] }
+ed25519-dalek = { version = "2.2", default-features = false, features = ["fast"] }
+nullcat-money = { path = "crates/money" }
+nullcat-codec = { path = "crates/codec" }
+nullcat-crypto = { path = "crates/crypto" }
+
+[profile.release]
+overflow-checks = true
